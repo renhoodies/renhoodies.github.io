@@ -131,6 +131,13 @@ colors.forEach(function(c){var b=el('button','sw','<span class="dot" style="back
 sizes.forEach(function(s){var b=el('button','sz',s);b.type='button';b.dataset.s=s;b.onclick=function(){pieces[cur()].size=s;render()};$('sizes').appendChild(b)});
 [1,2,3,4].forEach(function(n){var b=el('button','qb','<b>'+ar(n)+'</b><small>'+(OFFER_ENABLED&&n===4?'٣ + ١ هدية':money(n*PRICE))+'</small>');b.type='button';b.dataset.n=n;b.onclick=function(){qty=n;active=0;render()};$('qty').appendChild(b)});
 ['name','phone','address'].forEach(function(i){$(i).addEventListener('input',render)});
+var SHEET_URL='https://script.google.com/macros/s/AKfycbw1y3KsozJ3z4siETk7Bb97xMdIFJYgP3sLE2LVZ66JDgpwopJ02nBRKrxK6wjWVXGlkQ/exec';
+function logOrder(list,name,phone,addr,total){try{
+var t=Math.floor(Date.now()/600000);var s=phone+'|'+name+'|'+list.map(function(p){return p.color+p.size}).join(',')+'|'+t;var hh=0;for(var i=0;i<s.length;i++){hh=(hh*31+s.charCodeAt(i))|0}
+var body=JSON.stringify({id:'W'+t+'-'+(hh>>>0).toString(36),name:name,phone:phone,address:addr,model:MODEL,color:list.map(function(p){return p.color}).join(' + '),size:list.map(function(p){return p.size}).join(' + '),qty:list.length,total:total,notes:'من صفحة الأوردر'});
+var ok=false;if(navigator.sendBeacon){try{ok=navigator.sendBeacon(SHEET_URL,new Blob([body],{type:'text/plain;charset=UTF-8'}))}catch(e){}}
+if(!ok&&window.fetch){fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:body}).catch(function(){})}
+}catch(e){}}
 function cur(){return Math.min(active,qty-1)}
 function bundle(){return OFFER_ENABLED&&qty===4}
 function render(){
@@ -152,7 +159,7 @@ var lines=['أوردر جديد من صفحة REN','الاسم: '+name,'المو
 if(b)lines.push('العرض: ٣ عليهم ١ هدية');
 lines.push('الإجمالي: '+money(total)+(b?' (٤ قطع)':''));
 var text=lines.join('\n'),a=$('actions');a.innerHTML='';
-if(!miss.length){var w=el('a','btn primary','ابعت الأوردر على واتساب');w.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);w.id='waBtn';a.appendChild(w);
+if(!miss.length){var w=el('a','btn primary','ابعت الأوردر على واتساب');w.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);w.id='waBtn';w.addEventListener('click',function(){logOrder(list,name,phone,addr,total)});a.appendChild(w);
 var cp=el('button','btn','انسخ تفاصيل الأوردر');cp.type='button';cp.onclick=function(){var done=function(){cp.textContent='اتنسخ'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done)}else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}};a.appendChild(cp)}
 else{var d=el('div','btn disabled','فاضل: '+miss.join('، '));d.setAttribute('aria-disabled','true');a.appendChild(d)}
 }

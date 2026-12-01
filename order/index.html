@@ -125,7 +125,7 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 $('heroPrice').textContent=ar(PRICE);
 $('offerBox').hidden=!OFFER_ENABLED;
 $('offerSub').textContent='اطلب ٤ هوديز وادفع تمن ٣ بس: '+money(3*PRICE)+' بدل '+money(4*PRICE)+'.';
-$('facts').innerHTML=[['السعر',money(PRICE)],['الوزن','٣٣٠ جرام (GSM)'],['الألوان','١٢ لون'],['المقاسات','M، L، XL، 2XL']].map(function(f){return'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'}).join('');
+$('facts').innerHTML=[['السعر',money(PRICE)],['الوزن','٣٣٠ جرام (GSM)'],['الألوان','١٢ لون'],['المقاسات','<bdi dir="ltr">M · L · XL · 2XL</bdi>']].map(function(f){return'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'}).join('');
 colors.forEach(function(c){var b=el('button','card','<span class="img"><img data-b64="img/'+c[2]+'.txt" data-mime="image/jpeg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="REN hoodie, '+c[0]+'"></span><span class="nm"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>');b.type='button';b.dataset.c=c[0];b.setAttribute('aria-pressed','false');b.onclick=function(){pieces[cur()].color=c[0];render()};$('gallery').appendChild(b)});
 colors.forEach(function(c){var b=el('button','sw','<span class="dot" style="background:'+c[1]+'"></span><span class="n">'+c[0]+'</span>');b.type='button';b.dataset.c=c[0];b.onclick=function(){pieces[cur()].color=c[0];render()};$('swatches').appendChild(b)});
 sizes.forEach(function(s){var b=el('button','sz',s);b.type='button';b.dataset.s=s;b.onclick=function(){pieces[cur()].size=s;render()};$('sizes').appendChild(b)});

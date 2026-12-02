@@ -69,6 +69,23 @@ button:focus-visible{outline:3px solid #e66d32;outline-offset:2px}
 .offer-main{font-size:34px;font-weight:800;margin:8px 0 4px}.offer-sub{color:#d1cac5;font-size:15px;line-height:1.6}
 [hidden]{display:none!important}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1703924194479136');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1703924194479136&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="wrap">
@@ -161,7 +178,7 @@ var lines=['أوردر جديد من صفحة REN','الاسم: '+name,'المو
 if(b)lines.push('العرض: ٣ عليهم ١ هدية');
 lines.push('الإجمالي: '+money(total)+(b?' (٤ قطع)':''));
 var text=lines.join('\n'),a=$('actions');a.innerHTML='';
-if(!miss.length){var w=el('a','btn primary','ابعت الأوردر على واتساب');w.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);w.id='waBtn';w.addEventListener('click',function(){logOrder(list,name,phone,addr,total)});a.appendChild(w);
+if(!miss.length){var w=el('a','btn primary','ابعت الأوردر على واتساب');w.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);w.id='waBtn';w.addEventListener('click',function(){logOrder(list,name,phone,addr,total);if(window.fbq){fbq('track','Contact');}});a.appendChild(w);
 var cp=el('button','btn','انسخ تفاصيل الأوردر');cp.type='button';cp.onclick=function(){var done=function(){cp.textContent='اتنسخ'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,done)}else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}};a.appendChild(cp)}
 else{var d=el('div','btn disabled','فاضل: '+miss.join('، '));d.setAttribute('aria-disabled','true');a.appendChild(d)}
 }

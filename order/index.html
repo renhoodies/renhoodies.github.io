@@ -90,6 +90,23 @@ select#gov{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:1
 .hero-photo{display:block;width:100%;max-width:420px;height:auto;margin:20px auto 0;border-radius:14px;border:1px solid #343434}
 .review{margin:0 0 14px}.review img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #343434}.review figcaption{color:#c9c2bc;font-size:13px;margin-top:8px}
 .sizecharts{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}.sizecharts img{width:100%;height:auto;border-radius:12px;border:1px solid #343434;display:block;background:#0c0c0c}
+
+/* colour carousel (12 colour cards) */
+.carousel{max-width:460px;margin:0 auto}
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.car-count{color:#d1cac5;font-size:13.5px;letter-spacing:.02em}
+.car-count b{color:#e66d32;font-size:15px;font-weight:800}
+.car-nav{display:flex;gap:8px}
+.car-arrow{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #414141;background:#191919;color:#f8f8f5;line-height:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.car-arrow:disabled{opacity:.3;cursor:default}
+.car-track{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 0;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;appearance:none;margin:0;padding:0;border:2px solid #414141;border-radius:14px;background:#191919;overflow:hidden;cursor:pointer;line-height:0;transition:border-color .15s ease}
+.car-slide img{display:block;width:100%;height:auto}
+.car-slide[aria-pressed=true]{border-color:#e66d32;box-shadow:0 0 0 1px #e66d32}
+.car-status{margin-top:10px;min-height:22px;font-size:13.5px;color:#d1cac5;text-align:center}
+.car-status b{color:#f8f8f5;direction:ltr;display:inline-block}
+.car-status .dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #666;vertical-align:-1px;margin-inline-end:7px}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -143,7 +160,17 @@ src="https://www.facebook.com/tr?id=1703924194479136&ev=PageView&noscript=1"
 <div class="qty" id="qty" role="group" aria-label="عدد القطع"></div>
 <div class="tabs" id="tabs" role="tablist" aria-label="القطع" hidden></div>
 <div class="label" id="colorLabel">اللون</div>
-<div class="swatches" id="swatches" role="group" aria-label="اللون"></div>
+<div class="carousel" id="carousel">
+<div class="car-head">
+<div class="car-count"><b id="carIdx">٠١</b> من ١٢</div>
+<div class="car-nav">
+<button class="car-arrow" type="button" id="carPrev" aria-label="اللون اللي فات"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="car-arrow" type="button" id="carNext" aria-label="اللون اللي بعده"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</div>
+<div class="car-track" id="carTrack" role="group" aria-label="الـ ١٢ لون"></div>
+<div class="car-status" id="carStatus" aria-live="polite"></div>
+</div>
 <div class="label" id="sizeLabel">المقاس</div>
 <div class="sizes" id="sizes" role="group" aria-label="المقاس"></div>
 <details class="guide">
@@ -203,9 +230,7 @@ src="https://www.facebook.com/tr?id=1703924194479136&ev=PageView&noscript=1"
 <p class="small">أي سؤال قبل الأوردر؟ ابعتلنا على نفس رقم واتساب اللي في الأوردر.</p>
 </div>
 
-<div class="eyebrow">الألوان</div>
-<h2>شوف الـ١٢ لون</h2>
-<div class="gallery" id="gallery" aria-label="الـ ١٢ لون"></div>
+<h2>تفاصيل الهودي</h2>
 <dl class="facts" id="facts"></dl>
 <p class="small">الصور للتوضيح، واللون ممكن يختلف بسيط حسب الشاشة.</p>
 </div>
@@ -226,10 +251,34 @@ $('heroPrice').textContent=ar(PRICE);
 $('offerBox').hidden=!OFFER_ENABLED;
 $('offerSub').textContent='اطلب ٤ هوديز وادفع تمن ٣ بس: '+money(3*PRICE)+' بدل '+money(4*PRICE)+'.';
 $('facts').innerHTML=[['السعر',money(PRICE)],['الوزن','٣٣٠ جرام (GSM)'],['الألوان','١٢ لون'],['المقاسات','<bdi dir="ltr">M · L · XL · 2XL</bdi>']].map(function(f){return'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>'}).join('');
-colors.forEach(function(c){var b=el('button','card','<span class="img"><img data-b64="img/'+c[2]+'.txt" data-mime="image/jpeg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="REN hoodie, '+c[0]+'"></span><span class="nm"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>');b.type='button';b.dataset.c=c[0];b.setAttribute('aria-pressed','false');b.onclick=function(){pieces[cur()].color=c[0];render()};$('gallery').appendChild(b)});
-colors.forEach(function(c){var b=el('button','sw','<span class="dot" style="background:'+c[1]+'"></span><span class="n">'+c[0]+'</span>');b.type='button';b.dataset.c=c[0];b.onclick=function(){pieces[cur()].color=c[0];render()};$('swatches').appendChild(b)});
+// --- colour carousel: one card per colour, swipe or tap to pick ---
+var track=$('carTrack'),slides=[];
+function pad2(n){return (n<10?'0':'')+n}
+colors.forEach(function(c,i){
+var b=el('button','car-slide','<img data-card="img/card-'+pad2(i+1)+'-'+c[2]+'.txt" data-mime="image/webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="REN hoodie, '+c[0]+' '+c[1]+'" width="720" height="900" decoding="async">');
+b.type='button';b.dataset.c=c[0];b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','اللون '+c[0]);
+b.onclick=function(){pick(i,true)};track.appendChild(b);slides.push(b)});
+function loadCard(im){if(!im||im.dataset.on)return;im.dataset.on='1';fetch(im.getAttribute('data-card')).then(function(r){return r.text()}).then(function(t){im.src='data:'+im.getAttribute('data-mime')+';base64,'+t.trim()}).catch(function(){im.dataset.on=''})}
+function ensureCards(i){[i-1,i,i+1].forEach(function(k){if(k>=0&&k<colors.length)loadCard(slides[k].querySelector('img'))})}
+var carIdx=0,carTouched=false,carSettle;
+function carNearest(){var r=track.getBoundingClientRect(),mid=(r.left+r.right)/2,best=0,bd=1e9;slides.forEach(function(s,i){var b=s.getBoundingClientRect(),d=Math.abs((b.left+b.right)/2-mid);if(d<bd){bd=d;best=i}});return best}
+function carCenter(i,instant){try{slides[i].scrollIntoView({inline:'center',block:'nearest',behavior:instant?'auto':'smooth'})}catch(e){slides[i].scrollIntoView()}}
+function pick(i,go){carIdx=i;pieces[cur()].color=colors[i][0];if(go)carCenter(i);render()}
+function carFollow(){var col=pieces[cur()].color;if(col){colors.forEach(function(x,i){if(x[0]===col){carIdx=i;carCenter(i,true)}})}carSync()}
+function carSync(){var col=pieces[cur()].color,hx=null;ensureCards(carIdx);
+[].forEach.call(slides,function(s,i){s.setAttribute('aria-pressed',col===colors[i][0])});
+colors.forEach(function(c){if(c[0]===col)hx=c[1]});
+$('carIdx').textContent=ar(pad2(carIdx+1));
+$('carPrev').disabled=carIdx===0;$('carNext').disabled=carIdx===colors.length-1;
+var st=$('carStatus');
+if(col){st.innerHTML='<span class="dot" style="background:'+hx+'"></span>مختار: <b>'+col+'</b>'}
+else{st.textContent='اسحب واختار '+(qty>1?'لون القطعة '+ar(cur()+1):'اللون')}}
+['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){track.addEventListener(ev,function(){carTouched=true},{passive:true})});
+track.addEventListener('scroll',function(){clearTimeout(carSettle);carSettle=setTimeout(function(){var i=carNearest();if(i!==carIdx){carIdx=i;if(carTouched&&pieces[cur()].color!==colors[i][0]){pieces[cur()].color=colors[i][0]}render()}},130)},{passive:true});
+$('carPrev').onclick=function(){pick(Math.max(0,carIdx-1),true)};
+$('carNext').onclick=function(){pick(Math.min(colors.length-1,carIdx+1),true)};
 sizes.forEach(function(s){var b=el('button','sz',s);b.type='button';b.dataset.s=s;b.onclick=function(){pieces[cur()].size=s;render()};$('sizes').appendChild(b)});
-[1,2,3,4].forEach(function(n){var b=el('button','qb','<b>'+ar(n)+'</b><small>'+(OFFER_ENABLED&&n===4?'٣ + ١ هدية':money(n*PRICE))+'</small>');b.type='button';b.dataset.n=n;b.onclick=function(){qty=n;active=0;render()};$('qty').appendChild(b)});
+[1,2,3,4].forEach(function(n){var b=el('button','qb','<b>'+ar(n)+'</b><small>'+(OFFER_ENABLED&&n===4?'٣ + ١ هدية':money(n*PRICE))+'</small>');b.type='button';b.dataset.n=n;b.onclick=function(){qty=n;active=0;render();carFollow()};$('qty').appendChild(b)});
 ['name','phone','address'].forEach(function(i){$(i).addEventListener('input',render)});$('gov').addEventListener('change',render);
 var SHEET_URL='https://script.google.com/macros/s/AKfycbw1y3KsozJ3z4siETk7Bb97xMdIFJYgP3sLE2LVZ66JDgpwopJ02nBRKrxK6wjWVXGlkQ/exec';
 function logOrder(list,name,phone,addr,total,gov,ship){try{
@@ -244,11 +293,10 @@ function render(){
 var c=cur(),list=pieces.slice(0,qty),b=bundle(),gov=$('gov').value,ship=gov?(gov==='إسكندرية'?SHIP_ALEX:SHIP_OTHER):null,total=(b?3:qty)*PRICE+(ship||0);
 [].forEach.call($('qty').children,function(x){x.classList.toggle('chosen',+x.dataset.n===qty);x.setAttribute('aria-pressed',+x.dataset.n===qty)});
 var tabs=$('tabs');tabs.hidden=qty<2;tabs.innerHTML='';
-if(qty>1)list.forEach(function(p,i){var t=el('button','tab'+(c===i?' chosen':''),'<span>'+(b&&i===3?'القطعة ٤ (هدية)':'القطعة '+ar(i+1))+'</span><small>'+(p.color||'اختار اللون')+'</small>');t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected',c===i);t.onclick=function(){active=i;render()};tabs.appendChild(t)});
+if(qty>1)list.forEach(function(p,i){var t=el('button','tab'+(c===i?' chosen':''),'<span>'+(b&&i===3?'القطعة ٤ (هدية)':'القطعة '+ar(i+1))+'</span><small>'+(p.color||'اختار اللون')+'</small>');t.type='button';t.setAttribute('role','tab');t.setAttribute('aria-selected',c===i);t.onclick=function(){active=i;render();carFollow()};tabs.appendChild(t)});
 $('colorLabel').textContent=qty>1?'لون القطعة '+ar(c+1):'اللون';
 $('sizeLabel').textContent=qty>1?'مقاس القطعة '+ar(c+1):'المقاس';
-[].forEach.call($('swatches').children,function(x){var on=list[c].color===x.dataset.c;x.classList.toggle('chosen',on);x.setAttribute('aria-pressed',on)});
-[].forEach.call($('gallery').children,function(x){x.setAttribute('aria-pressed',list[c].color===x.dataset.c)});
+carSync();
 [].forEach.call($('sizes').children,function(x){var on=list[c].size===x.dataset.s;x.classList.toggle('chosen',on);x.setAttribute('aria-pressed',on)});
 var name=$('name').value.trim(),phone=$('phone').value.trim(),addr=$('address').value.trim(),miss=[];
 if(!name)miss.push('الاسم');if(phone.length<8)miss.push('رقم الموبايل');if(!gov)miss.push('المحافظة');if(!addr)miss.push('العنوان');

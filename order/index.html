@@ -20,7 +20,11 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI"
 .hero-price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:18px 0 14px}
 .price-num{font-size:54px;font-weight:800;line-height:1}
 .price-cur{font-size:20px;color:var(--muted)}
-.price-old{font-size:24px;font-weight:600;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.hero-offer{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 14px}
+.offer-seal{width:106px;height:106px;border-radius:50%;border:3px solid var(--accent);background:#24150e;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.offer-seal s{font-size:25px;font-weight:800;color:var(--text);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.offer-seal small{font-size:11px;color:var(--muted);margin-top:5px}
+.offer-now{display:flex;align-items:baseline;gap:6px}
 .was{color:var(--muted);font-weight:500;text-decoration:line-through;text-decoration-thickness:1px;margin-inline-start:8px}
 .cta{display:inline-block;min-height:48px;line-height:48px;padding:0 34px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;margin-bottom:22px}
 h2{margin:32px 0 14px;font-size:22px;font-weight:600;border-inline-start:3px solid var(--accent);padding-inline-start:12px}
@@ -138,7 +142,10 @@ src="https://www.facebook.com/tr?id=1703924194479136&ev=PageView&noscript=1"
 <img class="hero-logo" data-b64="img/logo.txt" data-mime="image/png" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="REN, MODERN MYTH" width="150" height="150">
 <h1 class="hero-title">هودي REN</h1>
 <p class="hero-sub" id="heroSub">هودي بقماش ٣٣٠ GSM، ١٢ لون، من مقاس M لـ 2XL</p>
-<div class="hero-price"><s class="price-old" id="heroOld"></s><span class="price-num" id="heroPrice"></span><span class="price-cur">جنيه</span></div>
+<div class="hero-offer">
+<span class="offer-seal"><s id="heroOld"></s><small>جنيه</small></span>
+<span class="offer-now"><span class="price-num" id="heroPrice"></span><span class="price-cur">جنيه</span></span>
+</div>
 <a class="cta" href="#order">اطلب دلوقتي</a>
 <p class="hero-facts" id="heroFacts">الدفع عند الاستلام · التوصيل ٥ لـ ٧ أيام · الشحن ٦٠ جنيه إسكندرية و٨٧ جنيه لباقي المحافظات</p>
 <img class="hero-photo" data-b64="img/hero.txt" data-mime="image/jpeg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1290" height="1720" alt="هودي REN ماروني بكابوشن، صورة حقيقية">

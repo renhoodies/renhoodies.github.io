@@ -248,6 +248,7 @@ var PRICE=790, SHIP_ALEX=60, SHIP_OTHER=87;
 var GSM=330, DELIVERY_MIN=5, DELIVERY_MAX=7;
 var ALEX_GOV='alex';              /* the select value for Alexandria, never the Arabic label */
 var SHEET_URL='https://script.google.com/macros/s/AKfycbw1y3KsozJ3z4siETk7Bb97xMdIFJYgP3sLE2LVZ66JDgpwopJ02nBRKrxK6wjWVXGlkQ/exec';
+var ORDER_KEY='c68976be1a0b56360802a89a9d2dbbc7';
 var BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 /* One record per colour: the photo flag replaces the old NO_PHOTO name list. */
@@ -483,6 +484,7 @@ function orderPayload(list,name,phone,addr,total,govName,ship){
   for(var i=0;i<seed.length;i++){hash=(hash*31+seed.charCodeAt(i))|0}
   return JSON.stringify({
     id:'W'+bucket+'-'+(hash>>>0).toString(36),
+    k:ORDER_KEY,
     name:name, phone:phone, address:addr, model:MODEL,
     color:list.map(function(p){return p.color}).join(' + '),
     size:list.map(function(p){return p.size}).join(' + '),

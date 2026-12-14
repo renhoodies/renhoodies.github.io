@@ -486,7 +486,6 @@ function orderPayload(list,name,phone,addr,total,govName,ship){
     id:'W'+bucket+'-'+(hash>>>0).toString(36),
     k:ORDER_KEY,
     name:name, phone:phone, address:addr, model:MODEL,
-    k:'c68976be1a0b56360802a89a9d2dbbc7',
     color:list.map(function(p){return p.color}).join(' + '),
     size:list.map(function(p){return p.size}).join(' + '),
     qty:list.length, total:total, notes:'من صفحة الأوردر',

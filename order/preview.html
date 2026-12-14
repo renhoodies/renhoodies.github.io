@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>REN | معاينة شكل السعر — ٣ نسخ</title>
+<style>
+:root{--accent:#e66d32;--text:#f8f8f5;--muted:#d1cac5;--bg:#101010;--card:#191919;--panel:#161616;--line:#343434;--line-strong:#414141}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.head{border-bottom:1px solid var(--line);padding-bottom:12px}
+.head h1{font-size:19px;margin:0 0 8px;font-weight:800}
+.head p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 8px}
+.head p b{color:var(--text)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+
+section.v{margin:30px 0 0;scroll-margin-top:12px}
+.vlabel{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.vlabel .num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.vlabel h2{margin:0;font-size:17px;font-weight:700}
+.vlabel em{color:var(--muted);font-size:13px;font-style:normal}
+
+.ctx{background:radial-gradient(ellipse at 50% 0%,#2a1a12 0%,var(--bg) 70%);border:1px solid var(--line);border-radius:16px;padding:24px 14px 20px;text-align:center}
+.ctx .hero-title{font-size:36px;font-weight:800;margin:0 0 6px;line-height:1.1}
+.ctx .hero-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 auto 18px;max-width:290px}
+.ctx .cta{display:inline-block;min-height:48px;line-height:48px;padding:0 34px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;margin:18px 0 10px}
+.ctx .hero-facts{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
+
+/* ١ — شريط/بادج على بلوك السعر */
+.v1{position:relative;display:inline-block;min-width:236px;margin:14px auto 0;padding:20px 22px 14px;border:1px solid var(--line-strong);border-radius:14px;background:var(--card)}
+.v1 .rib{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);font-size:13px;font-weight:800;border-radius:999px;padding:5px 16px;white-space:nowrap}
+.v1 .old{font-size:15px;color:var(--muted);margin-bottom:3px}
+.v1 .old s{text-decoration:line-through;text-decoration-thickness:2px}
+.v1 .now{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.v1 .now b{font-size:48px;font-weight:800;line-height:1}
+.v1 .now span{font-size:16px;color:var(--muted)}
+
+/* ٢ — ختم النسبة */
+.v2{display:inline-flex;align-items:center;gap:14px;margin:6px auto 0;text-align:start}
+.v2 .seal{width:88px;height:88px;border-radius:50%;border:3px solid var(--accent);background:#24150e;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.v2 .seal b{font-size:27px;font-weight:800;color:var(--accent)}
+.v2 .seal small{font-size:11px;color:var(--text);margin-top:3px}
+.v2 .old{font-size:14px;color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.v2 .now{display:flex;align-items:baseline;gap:5px;margin-top:2px}
+.v2 .now b{font-size:46px;font-weight:800;line-height:1}
+.v2 .now span{font-size:15px;color:var(--muted)}
+
+/* ٣ — بلوك السعر والتوفير */
+.v3{display:block;width:100%;max-width:300px;margin:6px auto 0;text-align:start;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--panel)}
+.v3 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 14px}
+.v3 .row .k{color:var(--muted);font-size:13px}
+.v3 .row .v{font-weight:700;font-size:16px;color:var(--muted)}
+.v3 .row .v s{text-decoration:line-through;text-decoration-thickness:2px}
+.v3 .row.now{border-top:1px dashed var(--line-strong);padding:9px 14px 12px}
+.v3 .row.now .v{font-size:27px;font-weight:800;color:var(--text)}
+.v3 .save{background:var(--accent);color:var(--bg);font-weight:800;font-size:14px;text-align:center;padding:9px 10px}
+.cap{color:var(--muted);font-size:13px;line-height:1.8;margin:10px 2px 0}
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="head">
+<span class="tag">معاينة</span>
+<h1>شكل السعر: ٨٥٠ بدل ١٢٥٠، ٣ نسخ</h1>
+<p>دي صفحة معاينة بس. <b>صفحة الطلب الحية زي ما هي</b>، والسعر اللي بيتحسب ٨٥٠ في التلاتة. كل نسخة معروضة جوّا الهيرو بنفس ألوان الصفحة وخطوطها.</p>
+</div>
+
+<section class="v" id="v1">
+<div class="vlabel"><span class="num">١</span><h2>شريط «عرض» على بلوك السعر</h2></div>
+<div class="ctx">
+<h1 class="hero-title">هودي REN</h1>
+<p class="hero-sub">هودي بقماش ٣٣٠ GSM، ١٢ لون، من مقاس M لـ 2XL</p>
+<div class="v1">
+<span class="rib">عرض</span>
+<div class="old">بدل <s>١٢٥٠ جنيه</s></div>
+<div class="now"><b>٨٥٠</b><span>جنيه</span></div>
+</div>
+<a class="cta" href="#v1">اطلب دلوقتي</a>
+<p class="hero-facts">الدفع عند الاستلام · التوصيل ٥ لـ ٧ أيام · الشحن ٦٠ جنيه إسكندرية و٨٧ جنيه لباقي المحافظات</p>
+</div>
+<p class="cap">بلوك محدّد للسعر، وفوقه شريط برتقالي صغير مكتوب عليه «عرض»، والسعر القديم مشطوب فوق السعر الجديد.</p>
+</section>
+
+<section class="v" id="v2">
+<div class="vlabel"><span class="num">٢</span><h2>ختم النسبة</h2></div>
+<div class="ctx">
+<h1 class="hero-title">هودي REN</h1>
+<p class="hero-sub">هودي بقماش ٣٣٠ GSM، ١٢ لون، من مقاس M لـ 2XL</p>
+<div class="v2">
+<div class="seal"><b>٣٢٪</b><small>خصم</small></div>
+<div>
+<div class="old">١٢٥٠ جنيه</div>
+<div class="now"><b>٨٥٠</b><span>جنيه</span></div>
+</div>
+</div>
+<a class="cta" href="#v2">اطلب دلوقتي</a>
+<p class="hero-facts">الدفع عند الاستلام · التوصيل ٥ لـ ٧ أيام · الشحن ٦٠ جنيه إسكندرية و٨٧ جنيه لباقي المحافظات</p>
+</div>
+<p class="cap">ختم دائري برتقالي بنسبة الخصم (٣٢٪) جنب السعر، والسعر القديم مشطوب بخط برتقالي فوق ٨٥٠.</p>
+</section>
+
+<section class="v" id="v3">
+<div class="vlabel"><span class="num">٣</span><h2>بلوك السعر والتوفير</h2></div>
+<div class="ctx">
+<h1 class="hero-title">هودي REN</h1>
+<p class="hero-sub">هودي بقماش ٣٣٠ GSM، ١٢ لون، من مقاس M لـ 2XL</p>
+<div class="v3">
+<div class="row"><span class="k">السعر قبل</span><span class="v"><s>١٢٥٠ جنيه</s></span></div>
+<div class="row now"><span class="k">السعر دلوقتي</span><span class="v">٨٥٠ جنيه</span></div>
+<div class="save">بتوفر ٤٠٠ جنيه</div>
+</div>
+<a class="cta" href="#v3">اطلب دلوقتي</a>
+<p class="hero-facts">الدفع عند الاستلام · التوصيل ٥ لـ ٧ أيام · الشحن ٦٠ جنيه إسكندرية و٨٧ جنيه لباقي المحافظات</p>
+</div>
+<p class="cap">بلوك زي فاتورة صغيرة: «السعر قبل ١٢٥٠» مشطوب، وتحته «السعر دلوقتي ٨٥٠»، وشريط برتقالي تحت بيقول «بتوفر ٤٠٠ جنيه».</p>
+</section>
+
+<p class="foot">معاينة داخلية. صفحة الطلب الحية على renhoodies.github.io/order ما اتغيرتش.</p>
+</div>
+</body>
+</html>
